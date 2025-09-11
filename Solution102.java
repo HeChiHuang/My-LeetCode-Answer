@@ -1,5 +1,10 @@
 package Solutions;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
 public class Solution102 {
 
     public List<List<Integer>> levelOrder(TreeNode root){
@@ -7,15 +12,25 @@ public class Solution102 {
 
        if(root == null)return null;
 
-        int leftMax = diameterOfBinaryTree(root.left);
-        int rightMax = diameterOfBinaryTree(root.right);
-        int diameter = getDepth(root.left) + getDepth(root.right);
+       Queue<TreeNode> queue = new LinkedList<>();
+       queue.offer(root);
+       while(!queue.isEmpty()){
+           List<Integer> itemList = new ArrayList<>();
+           int len = queue.size();
 
-        return Math.max(diameter,Math.max(leftMax,rightMax));
-    }
-    public int getDepth(TreeNode root){
-        if (root == null) return 0;
-        return Math.max(getDepth(root.left),getDepth(root.right)) + 1;
+           while (len > 0){
+               TreeNode node = queue.poll();
+               itemList.add(node.val);
+
+               if(node.left != null) queue.offer(node.left);
+               if (node.right != null)queue.offer(node.right);
+               len--;
+           }
+
+           res.add(itemList);
+       }
+
+       return res;
     }
 
     public static class TreeNode {
