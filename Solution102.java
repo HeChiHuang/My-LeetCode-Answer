@@ -2,8 +2,10 @@ package Solutions;
 
 public class Solution102 {
 
-    public int diameterOfBinaryTree(TreeNode root) {
-        if (root == null)return 0;
+    public List<List<Integer>> levelOrder(TreeNode root){
+       List<List<Integer>> res = new ArrayList<>();
+
+       if(root == null)return null;
 
         int leftMax = diameterOfBinaryTree(root.left);
         int rightMax = diameterOfBinaryTree(root.right);
